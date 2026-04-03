@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      color: #3B2A24;
+      background: #FFFFFF;
+      padding: 40px;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 32px;
+      padding-bottom: 20px;
+      border-bottom: 3px solid #E05520;
+    }
+    .logo {
+      font-size: 28px;
+      font-weight: 700;
+      color: #E05520;
+      letter-spacing: -0.5px;
+    }
+    .logo-sub {
+      font-size: 11px;
+      color: #5A7178;
+      margin-top: 2px;
+    }
+    .header-right {
+      text-align: right;
+    }
+    .company-name {
+      font-size: 16px;
+      font-weight: 600;
+      color: #3B2A24;
+    }
+    .report-title {
+      font-size: 13px;
+      color: #5A7178;
+      margin-top: 4px;
+    }
+    .summary-row {
+      display: flex;
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+    .summary-card {
+      flex: 1;
+      background: #F2EFE6;
+      border-radius: 8px;
+      padding: 16px;
+      text-align: center;
+    }
+    .summary-card .value {
+      font-size: 28px;
+      font-weight: 700;
+      color: #E05520;
+    }
+    .summary-card .label {
+      font-size: 11px;
+      color: #5A7178;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-top: 4px;
+    }
+    h2 {
+      font-size: 15px;
+      color: #3B2A24;
+      margin-bottom: 12px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid #C8B89A;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 32px;
+      font-size: 12px;
+    }
+    thead th {
+      background: #3B2A24;
+      color: #F2EFE6;
+      padding: 8px 10px;
+      text-align: left;
+      font-weight: 600;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+    thead th:first-child { border-radius: 6px 0 0 0; }
+    thead th:last-child { border-radius: 0 6px 0 0; }
+    tbody td {
+      padding: 8px 10px;
+      border-bottom: 1px solid #F2EFE6;
+    }
+    tbody tr:nth-child(even) { background: #FAFAF7; }
+    .status-badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 10px;
+      font-size: 10px;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+    .status-sent { background: #DEF7EC; color: #03543F; }
+    .status-queued { background: #FEF3C7; color: #92400E; }
+    .status-enriched { background: #DBEAFE; color: #1E40AF; }
+    .status-replied { background: #E0E7FF; color: #3730A3; }
+    .prioritize {
+      background: #F2EFE6;
+      border-radius: 8px;
+      padding: 16px 20px;
+      margin-bottom: 32px;
+    }
+    .prioritize h2 {
+      border: none;
+      padding: 0;
+      margin-bottom: 10px;
+    }
+    .prioritize-item {
+      padding: 6px 0;
+      color: #3B2A24;
+      font-size: 12px;
+    }
+    .prioritize-item + .prioritize-item {
+      border-top: 1px solid #C8B89A;
+    }
+    .prioritize-item strong {
+      color: #E05520;
+    }
+    .footer {
+      text-align: center;
+      color: #9CA3AF;
+      font-size: 10px;
+      margin-top: 40px;
+      padding-top: 16px;
+      border-top: 1px solid #F2EFE6;
+    }
+    .currency { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div>
+      <div class="logo">Ocotillio</div>
+      <div class="logo-sub">Lead Intelligence for Subcontractors</div>
+    </div>
+    <div class="header-right">
+      <div class="company-name">{{company_name}}</div>
+      <div class="report-title">Lead Report — Week of {{week_of}}</div>
+    </div>
+  </div>
+
+  <div class="summary-row">
+    <div class="summary-card">
+      <div class="value">{{new_permits}}</div>
+      <div class="label">New Permits</div>
+    </div>
+    <div class="summary-card">
+      <div class="value">{{leads_enriched}}</div>
+      <div class="label">Leads Enriched</div>
+    </div>
+    <div class="summary-card">
+      <div class="value">{{emails_sent}}</div>
+      <div class="label">Emails Sent</div>
+    </div>
+    <div class="summary-card">
+      <div class="value">{{replies_received}}</div>
+      <div class="label">Replies Received</div>
+    </div>
+  </div>
+
+  <h2>Top 10 Leads</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Address</th>
+        <th>Trade</th>
+        <th>Permit Value</th>
+        <th>Est. Referral</th>
+        <th>Contact</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      {{leads_rows}}
+    </tbody>
+  </table>
+
+  <div class="prioritize">
+    <h2>Leads to Prioritize</h2>
+    {{prioritize_items}}
+  </div>
+
+  <div class="footer">
+    Ocotillio — Generated {{generated_at}}
+  </div>
+</body>
+</html>

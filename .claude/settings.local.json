@@ -1,0 +1,22 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm create:*)",
+      "Bash(npm install:*)",
+      "Bash(npx vite:*)",
+      "mcp__Claude_Preview__preview_start",
+      "Bash(node db/migrate.js)",
+      "Bash(timeout 5 node server.js)",
+      "Bash(node -e \"const Database = require\\(''better-sqlite3''\\); const db = new Database\\(''./db/ocotillio.db''\\); const admins = db.prepare\\(\"\"SELECT id, email, role FROM clients WHERE role=''admin''\"\"\\).all\\(\\); console.log\\(JSON.stringify\\(admins\\)\\); db.close\\(\\);\")",
+      "Bash(node -e \":*)",
+      "Bash(node db/seed-admin-test.js)",
+      "Bash(curl -s -X POST http://localhost:3000/api/auth/login -H \"Content-Type: application/json\" -d '{\"\"email\"\":\"\"admin@ocotillio.com\"\",\"\"password\"\":\"\"admin123\"\"}')",
+      "Bash(curl -s -X POST http://localhost:3000/api/auth/login -H \"Content-Type: application/json\" -d \"{\"\"email\"\":\"\"admin@ocotillio.com\"\",\"\"password\"\":\"\"admin123\"\"}\")",
+      "Bash(find /c/Users/maxth/ocotillio/client/src -type f -name *.jsx -o -type f -name *.js -o -type f -name *.css)",
+      "Bash(node -e \"process.stdin.resume\\(\\);let d='''''''';process.stdin.on\\(''''data'''',c=>d+=c\\);process.stdin.on\\(''''end'''',\\(\\)=>{const p=JSON.parse\\(d\\);console.log\\(''''Scripts:'''',JSON.stringify\\(p.scripts\\)\\)}\\)\")",
+      "Bash(npm run:*)",
+      "Bash(git init:*)",
+      "Bash(git add:*)"
+    ]
+  }
+}
